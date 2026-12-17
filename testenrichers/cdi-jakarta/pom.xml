@@ -22,7 +22,7 @@
   <!-- Properties -->
   <properties>
     <!-- Versioning -->
-    <version.weld-core>5.1.2.Final</version.weld-core>
+    <version.weld-core>7.0.1.Final</version.weld-core>
     <version.jakarta.cdi-api>4.0.1</version.jakarta.cdi-api>
     <version.jakarta.el-api>4.0.0</version.jakarta.el-api>
   </properties>
