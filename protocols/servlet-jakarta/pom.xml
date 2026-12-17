@@ -23,7 +23,7 @@
   <properties>
     <!-- Versioning -->
     <version.jetty_jetty>11.0.14</version.jetty_jetty>
-    <version.servlet-api>5.0.0</version.servlet-api>
+    <version.servlet-api>6.1.0</version.servlet-api>
   </properties>
 
   <!-- Dependencies -->
