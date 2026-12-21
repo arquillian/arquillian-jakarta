@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.jboss</groupId>
         <artifactId>jboss-parent</artifactId>
-        <version>41</version>
+        <version>55</version>
         <relativePath />
     </parent>
 
@@ -40,6 +40,11 @@
 
         <!-- override from parent -->
         <maven.compiler.release>11</maven.compiler.release>
+
+        <!-- JDK used to run tests; override with -Dtest.java.home=... to test with a different JDK than the one used for the build -->
+        <test.java.home>${java.home}</test.java.home>
+        <test.report.dir />
+        <surefire.reportsDirectory>${project.build.directory}/surefire-reports/${test.report.dir}</surefire.reportsDirectory>
     </properties>
 
     <dependencyManagement>
@@ -137,6 +142,8 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <trimStackTrace>false</trimStackTrace>
+                    <jvm>${test.java.home}${file.separator}bin${file.separator}java</jvm>
+                    <reportsDirectory>${surefire.reportsDirectory}</reportsDirectory>
                 </configuration>
             </plugin>
         </plugins>
