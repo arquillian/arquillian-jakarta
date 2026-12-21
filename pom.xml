@@ -36,7 +36,7 @@
 
         <version.glassfish.el>2.2</version.glassfish.el>
         <version.h2>2.5.252</version.h2>
-        <version.slf4j>2.0.7</version.slf4j>
+        <version.slf4j>2.0.20</version.slf4j>
 
         <!-- override from parent -->
         <maven.compiler.release>11</maven.compiler.release>
