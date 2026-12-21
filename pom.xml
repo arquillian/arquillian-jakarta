@@ -32,7 +32,7 @@
         <!-- Versioning -->
         <version.arquillian_core>1.9.0.Final</version.arquillian_core>
 
-        <version.shrinkwrap>3.2.1</version.shrinkwrap>
+        <version.shrinkwrap>3.3.7</version.shrinkwrap>
 
         <version.glassfish.el>2.2</version.glassfish.el>
         <version.h2>2.5.252</version.h2>
