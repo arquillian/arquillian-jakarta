@@ -40,6 +40,13 @@
     </dependency>
 
     <dependency>
+      <groupId>jakarta.ejb</groupId>
+      <artifactId>jakarta.ejb-api</artifactId>
+      <version>${version.ejb.api.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <dependency>
       <groupId>org.jboss.shrinkwrap</groupId>
       <artifactId>shrinkwrap-impl-base</artifactId>
       <scope>test</scope>
@@ -50,37 +57,5 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
-
-  <!--
-      Compile  run tests under EJB 4.0
-
-      Re-execute Maven with a new profile in the test phase.
-  -->
-  <profiles>
-    <profile>
-      <id>ejb40</id>
-      <activation>
-        <activeByDefault>true</activeByDefault>
-      </activation>
-      <dependencies>
-        <dependency>
-          <groupId>jakarta.ejb</groupId>
-          <artifactId>jakarta.ejb-api</artifactId>
-          <version>${version.ejb.api.version}</version>
-          <scope>provided</scope>
-        </dependency>
-      </dependencies>
-      <build>
-        <plugins>
-          <plugin>
-            <artifactId>maven-surefire-plugin</artifactId>
-            <configuration>
-              <reportsDirectory>${surefire.reportsDirectory}/EJB40/</reportsDirectory>
-            </configuration>
-          </plugin>
-        </plugins>
-      </build>
-    </profile>
-  </profiles>
 </project>
 
