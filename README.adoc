@@ -1,0 +1,126 @@
+= Arquillian Jakarta
+
+image:https://github.com/arquillian/arquillian-jakarta/actions/workflows/maven.yml/badge.svg?branch=main[Build status,link=https://github.com/arquillian/arquillian-jakarta/actions/workflows/maven.yml]
+image:https://img.shields.io/maven-central/v/org.jboss.arquillian.jakarta/arquillian-jakarta-bom[Maven Central,link=https://central.sonatype.com/artifact/org.jboss.arquillian.jakarta/arquillian-jakarta-bom]
+
+Jakarta EE protocols and test enrichers for https://arquillian.org[Arquillian], based on the `jakarta.*` APIs.
+
+The core of Arquillian is developed separately in https://github.com/arquillian/arquillian-core[arquillian-core].
+That repository also contains the `javax.*` counterparts of these modules, for Java EE and Jakarta EE 8:
+
+* https://github.com/arquillian/arquillian-core/tree/main/protocols/servlet[`arquillian-protocol-servlet`]
+* https://github.com/arquillian/arquillian-core/tree/main/testenrichers/cdi[`arquillian-testenricher-cdi`]
+* https://github.com/arquillian/arquillian-core/tree/main/testenrichers/ejb[`arquillian-testenricher-ejb`]
+* https://github.com/arquillian/arquillian-core/tree/main/testenrichers/resource[`arquillian-testenricher-resource`]
+
+The REST protocol has no `javax.*` counterpart there.
+
+== Modules
+
+=== Protocols
+
+Protocols define how the Arquillian client communicates with the tests running inside the container.
+All of them use the `org.jboss.arquillian.protocol` group ID.
+
+[cols="2,1,2"]
+|===
+|Artifact ID |Protocol name |Description
+
+|link:protocols/servlet-jakarta[`arquillian-protocol-servlet-jakarta`]
+|`Servlet 5.0`, `Servlet 6.0`
+|Communicates over HTTP using a Jakarta Servlet
+
+|link:protocols/rest-jakarta[`arquillian-protocol-rest-jakarta`]
+|`REST 3.0`
+|Communicates over HTTP using a Jakarta RESTful Web Services application
+|===
+
+=== Test enrichers
+
+Test enrichers inject container-managed objects into test classes.
+All of them use the `org.jboss.arquillian.testenricher` group ID.
+
+[cols="2,3"]
+|===
+|Artifact ID |Description
+
+|link:testenrichers/cdi-jakarta[`arquillian-testenricher-cdi-jakarta`]
+|Injects CDI beans into `@Inject` members and test method parameters
+
+|link:testenrichers/ejb-jakarta[`arquillian-testenricher-ejb-jakarta`]
+|Injects enterprise beans into `@EJB` fields and setter methods
+
+|link:testenrichers/resource-jakarta[`arquillian-testenricher-resource-jakarta`]
+|Injects JNDI resources into `@Resource` fields and setter methods
+|===
+
+== Usage
+
+Many container adapters already bring in the protocol and enrichers they need, so check your adapter's dependencies first.
+
+To manage the versions of these artifacts, import the BOM:
+
+[source,xml]
+----
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.jboss.arquillian.jakarta</groupId>
+            <artifactId>arquillian-jakarta-bom</artifactId>
+            <version>10.0.0.Final</version>
+            <type>pom</type>
+            <scope>import</scope>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
+----
+
+Then add the modules you need, for example:
+
+[source,xml]
+----
+<dependency>
+    <groupId>org.jboss.arquillian.protocol</groupId>
+    <artifactId>arquillian-protocol-servlet-jakarta</artifactId>
+    <scope>test</scope>
+</dependency>
+<dependency>
+    <groupId>org.jboss.arquillian.testenricher</groupId>
+    <artifactId>arquillian-testenricher-cdi-jakarta</artifactId>
+    <scope>test</scope>
+</dependency>
+----
+
+Arquillian discovers the modules on the classpath automatically.
+
+The container adapter selects the default protocol.
+To override it, set the protocol name in `arquillian.xml`:
+
+[source,xml]
+----
+<arquillian xmlns="http://jboss.org/schema/arquillian"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:schemaLocation="http://jboss.org/schema/arquillian http://jboss.org/schema/arquillian/arquillian_1_0.xsd">
+
+    <defaultProtocol type="Servlet 6.0"/>
+
+</arquillian>
+----
+
+== Building
+
+Building requires JDK 11 or later. Maven is provided by the included wrapper:
+
+[source,shell]
+----
+./mvnw clean verify
+----
+
+== Contributing
+
+Report bugs and request features in https://github.com/arquillian/arquillian-jakarta/issues[GitHub Issues].
+Pull requests are welcome against the `main` branch.
+
+== License
+
+Licensed under the link:LICENSE[Apache License, Version 2.0].
