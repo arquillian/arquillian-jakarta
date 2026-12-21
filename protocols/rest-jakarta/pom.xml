@@ -24,7 +24,7 @@
     <!-- Versioning -->
     <version.jetty_jetty>11.0.14</version.jetty_jetty>
     <version.resteasy>6.2.6.Final</version.resteasy>
-    <version.restfulws-api>3.1.0</version.restfulws-api>
+    <version.restfulws-api>4.0.0</version.restfulws-api>
   </properties>
 
   <!-- Dependencies -->
